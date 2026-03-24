@@ -1,0 +1,49 @@
+{
+  "model_type": "KNeighborsClassifier",
+  "k_neighbors": 5,
+  "dataset_rows": 150,
+  "dataset_columns": 5,
+  "feature_names": [
+    "sepal_length",
+    "sepal_width",
+    "petal_length",
+    "petal_width"
+  ],
+  "target_name": "species",
+  "feature_ranges": {
+    "sepal_length": {
+      "min": 4.3,
+      "max": 7.9
+    },
+    "sepal_width": {
+      "min": 2.0,
+      "max": 4.4
+    },
+    "petal_length": {
+      "min": 1.0,
+      "max": 6.9
+    },
+    "petal_width": {
+      "min": 0.1,
+      "max": 2.5
+    }
+  },
+  "accuracy": 0.9333333333333333,
+  "classes": [
+    "setosa",
+    "versicolor",
+    "virginica"
+  ],
+  "scaler_mean": {
+    "sepal_length": 5.841666666666667,
+    "sepal_width": 3.0441666666666665,
+    "petal_length": 3.7708333333333335,
+    "petal_width": 1.2041666666666666
+  },
+  "scaler_scale": {
+    "sepal_length": 0.8374150039788449,
+    "sepal_width": 0.4438084859736486,
+    "petal_length": 1.7600376810991547,
+    "petal_width": 0.7606352425586276
+  }
+}

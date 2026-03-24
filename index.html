@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iris Bloom Finder</title>
+  <meta
+    name="description"
+    content="A flower-inspired iris classifier that runs entirely in the browser and is ready for GitHub Pages."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="backdrop"></div>
+    <main class="page">
+      <section class="flower-card">
+        <div class="flower-layout">
+          <div class="flower-copy">
+            <p class="eyebrow">Flower Guesser</p>
+            <h1>Let's Find Your Flower 😊</h1>
+            <p class="intro">
+              Enter four flower measurements and we will tell you what your flower is 😊
+            </p>
+
+            <div class="data-load">
+              <div class="data-chip">
+                <span class="data-label">Model</span>
+                <span class="data-value">kNN, k=5</span>
+              </div>
+              <div class="data-chip">
+                <span class="data-label">Dataset</span>
+                <span class="data-value">150 iris samples</span>
+              </div>
+              <div class="data-chip">
+                <span class="data-label">Hosting</span>
+                <span class="data-value">Static deploy</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flower-art" aria-hidden="true">
+            <div class="flower-art-frame">
+              <div class="flower-art-image"></div>
+            </div>
+            <p class="flower-art-caption">Flower Finder 🌸</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel form-panel">
+          <div class="section-head">
+            <p class="section-label">Prediction Form</p>
+            <h2>Ask the flower who it is</h2>
+          </div>
+
+          <form id="prediction-form" class="prediction-form">
+            <label>
+              <span>Sepal length</span>
+              <input type="number" name="sepal_length" step="0.1" value="5.1" required>
+              <small class="input-hint" data-range-for="sepal_length">Range loading...</small>
+            </label>
+
+            <label>
+              <span>Sepal width</span>
+              <input type="number" name="sepal_width" step="0.1" value="3.5" required>
+              <small class="input-hint" data-range-for="sepal_width">Range loading...</small>
+            </label>
+
+            <label>
+              <span>Petal length</span>
+              <input type="number" name="petal_length" step="0.1" value="1.4" required>
+              <small class="input-hint" data-range-for="petal_length">Range loading...</small>
+            </label>
+
+            <label>
+              <span>Petal width</span>
+              <input type="number" name="petal_width" step="0.1" value="0.2" required>
+              <small class="input-hint" data-range-for="petal_width">Range loading...</small>
+            </label>
+
+            <button type="submit" id="predict-button">Predict iris species</button>
+          </form>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="section-head">
+            <p class="section-label">Result</p>
+            <h2>Your bloom profile</h2>
+          </div>
+
+          <div id="result-card" class="result-card" aria-live="polite">
+            <p class="result-state">Loading dataset...</p>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-card">
+              <p class="detail-label">How it learns</p>
+              <p class="detail-copy">
+                kNN is not a neural net and does not use an <code>.h5</code> file. It learns by
+                storing the training examples, scaling the features, then comparing your input to
+                the nearest known flowers.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

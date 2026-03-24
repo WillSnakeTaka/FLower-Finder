@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: iris-bloom-finder
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: .
